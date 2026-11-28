@@ -10,11 +10,13 @@
   <link rel="stylesheet" href="order.css" />
   <script src="saby-config.js" defer></script>
   <script src="saby-order.js" defer></script>
+  <link rel="stylesheet" href="checkout.css" />
+  <script src="checkout.js" defer></script>
 </head>
 <body class="order-page">
   <header class="order-header"><a class="order-brand" href="index.html">✦ Мачете</a><a class="order-back" href="menu.html">Смотреть меню ↗</a></header>
   <main class="order-main">
-    <section><p class="order-eyebrow">Мачете · Онлайн-заказ</p><h1 class="order-title">Любимое.<br>С пылу.<br><span>С жару.</span></h1><p class="order-description">Гриль, паста, пицца — выбирайте то, что по душе. Здесь начинается ваш заказ в «Мачете».</p></section>
+    <section><p class="order-eyebrow">Мачете · Онлайн-заказ</p><h1 class="order-title">Любимое. <br>С пылу. <br><span>С жару.</span></h1><p class="order-description">Гриль, паста, пицца — выбирайте то, что по душе. Здесь начинается ваш заказ в «Мачете».</p></section>
     <section class="order-panel" data-order-pending>
       <span class="order-status">Скоро онлайн</span><h2>Готовим всё к запуску</h2>
       <p>Онлайн-заказ пока недоступен. Посмотрите меню или свяжитесь с кафе во ВКонтакте, чтобы уточнить возможность заказа.</p>
@@ -28,6 +30,28 @@
       <a class="order-text-link" href="https://vk.ru/cafemachete">Вопросы? Свяжитесь с кафе</a>
     </section>
   </main>
+  <section class="checkout" id="checkout" hidden aria-label="Оформление заказа">
+    <div class="checkout-heading"><div><p class="order-eyebrow">Из кухни — к вашему столу</p><h2>Что приготовим?</h2></div><a href="#cart" class="order-link">Корзина · <span id="cart-count">0</span></a></div>
+    <p id="checkout-message" role="status" aria-live="polite"></p>
+    <div class="checkout-layout">
+      <section aria-label="Блюда для заказа"><label class="search-label" for="dish-search">Найти любимое блюдо</label><input id="dish-search" type="search" placeholder="Например, пицца" /><div id="order-categories" class="order-categories" aria-label="Категории"></div><div id="order-products" class="order-products"></div></section>
+      <aside class="cart-panel" id="cart"><p class="order-eyebrow">Ваш выбор</p><h2>Всё самое вкусное</h2><div id="cart-lines"></div><p class="cart-subtotal">Блюда <strong id="cart-subtotal">0 ₽</strong></p>
+        <form id="checkout-form">
+          <label>Как получить<select name="mode" required></select></label>
+          <label id="address-field" hidden>Адрес доставки<textarea name="address" maxlength="500" placeholder="Город, улица, дом, квартира, подъезд"></textarea></label>
+          <label>К какому времени<select name="datetime" required></select></label>
+          <label>Ваше имя<input name="name" autocomplete="given-name" minlength="2" maxlength="80" required /></label>
+          <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 999 123-45-67" required /></label>
+          <label>Оплата при получении<select name="payment" required></select></label>
+          <label>Пожелания к заказу<textarea name="comment" maxlength="500" placeholder="Например, сколько приборов положить"></textarea></label>
+          <label class="consent"><input name="consent" type="checkbox" required /><span>Разрешаю передать указанные данные кафе через Saby для оформления и выполнения этого заказа.</span></label>
+          <button class="order-link" id="quote-button" type="submit">Проверить заказ</button>
+        </form>
+        <div id="quote-panel" hidden><h3>Проверьте перед отправкой</h3><div id="quote-lines"></div><p id="quote-details"></p><p class="cart-subtotal">Итого <strong id="quote-total"></strong></p><button class="order-link" id="send-order" type="button">Отправить заказ в кафе</button><p class="checkout-note">Оплата при получении. После отправки дождитесь подтверждения на этой странице.</p></div>
+        <div id="order-result" role="status" hidden></div>
+      </aside>
+    </div>
+  </section>
   <footer class="order-foot">Мачете · кафе с характером</footer>
 </body>
 </html>

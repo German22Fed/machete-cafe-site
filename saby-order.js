@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  if (window.MACHETE_SABY?.apiBase) return;
   const raw = window.MACHETE_SABY?.orderUrl;
   let url;
   try {
