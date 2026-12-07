@@ -4,5 +4,5 @@ window.MACHETE_SABY = Object.freeze({
   orderUrl: "",
   // Public backend address, e.g. https://orders.example.ru/api/ (never API keys).
   // Empty uses /api/ on the same website. GitHub Pages needs a separate backend.
-  apiBase: ""
+  apiBase: "https://machete-orders.german22icloud-com.workers.dev/api/"
 });
